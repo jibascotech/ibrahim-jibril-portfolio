@@ -65,16 +65,19 @@ export function ProjectsShowcase({
             <SectionHeading
               id="projects-heading"
               eyebrow="Featured Projects"
-              title="Portfolio builds & external reference studies"
-              description="Each entry clearly distinguishes ongoing builds, planned initiatives, and external reference projects without unverified claims."
+              title="Portfolio projects & external reference studies"
+              description="Distinguishing implemented architectures, planned integrations, and external reference platforms without unverified claims."
             />
             {showArchiveLink ? (
               <Link
                 href="/projects"
                 className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-slate-700/80 bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-violet-500/50 hover:text-white md:self-auto"
               >
-                <span>Dedicated Projects View</span>
-                <ArrowRight className="h-4 w-4 text-violet-300" aria-hidden="true" />
+                <span>All Projects View</span>
+                <ArrowRight
+                  className="h-4 w-4 text-violet-300"
+                  aria-hidden="true"
+                />
               </Link>
             ) : null}
           </div>
@@ -127,18 +130,18 @@ export function ProjectsShowcase({
             />
             <p>
               <strong className="font-medium text-slate-200">
-                Status &amp; Attribution Policy:
+                Accuracy &amp; Attribution Policy:
               </strong>{" "}
-              Projects are only labeled <em>Completed</em> or <em>Deployed</em>{" "}
-              once verified live links or completion records are supplied.{" "}
+              Implemented components are separated from planned features (such as
+              Cloudinary on WMA TV) and public deployment URLs are not claimed
+              unless verified.{" "}
               <strong className="font-medium text-blue-200">
                 Samaru Waste
               </strong>{" "}
               and{" "}
               <strong className="font-medium text-blue-200">TrustCart</strong>{" "}
-              are showcased strictly as external reference entries with no
-              ownership or development contribution claimed by{" "}
-              <span className="text-slate-200">ibrahim-jibril</span>.
+              are listed strictly as external reference projects and are not
+              presented as Ibrahim Jibril&apos;s original work.
             </p>
           </div>
         </div>
@@ -161,8 +164,8 @@ export function ProjectsShowcase({
               {activeFilter !== "all"
                 ? PROJECT_STATUS_META[activeFilter].description
                 : ""}{" "}
-              Ongoing builds will be promoted to Completed or Deployed here once
-              verified deployment URLs and outcomes are provided.
+              Ongoing builds are only promoted to Completed or Deployed once
+              verified public links and final benchmarks are confirmed.
             </p>
             <button
               type="button"

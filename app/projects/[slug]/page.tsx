@@ -5,17 +5,19 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  CheckCircle2,
+  Clock,
   Info,
   MapPin,
   ShieldAlert,
 } from "lucide-react";
-import { GitHubIcon } from "@/components/GitHubIcon";
 import {
   DEVELOPER_PROFILE,
   PROJECTS,
   getProjectBySlug,
 } from "@/data/portfolio";
 import { StatusBadge } from "@/components/StatusBadge";
+import { GitHubIcon } from "@/components/GitHubIcon";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -133,7 +135,7 @@ export default async function ProjectDetailPage({
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-violet-500/50 hover:text-white"
               >
                 <GitHubIcon className="h-4 w-4 text-violet-300" />
-                <span>GitHub Profile ({DEVELOPER_PROFILE.githubHandle})</span>
+                <span>GitHub ({DEVELOPER_PROFILE.contact.githubHandle})</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
               </a>
             ) : null}
@@ -202,6 +204,44 @@ export default async function ProjectDetailPage({
                 ))}
               </div>
             </div>
+
+            <div className="mt-6 grid gap-4 border-t border-slate-800/80 pt-5 sm:grid-cols-2">
+              <div>
+                <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-300">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Implemented / Documented</span>
+                </h3>
+                <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-slate-300">
+                  {project.implementedFeatures.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <span
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
+                        aria-hidden="true"
+                      />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-amber-300">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Planned / Pending Verification</span>
+                </h3>
+                <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-slate-400">
+                  {project.plannedFeatures.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <span
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"
+                        aria-hidden="true"
+                      />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </section>
 
           <aside className="glass-panel rounded-2xl p-6 md:col-span-5">
@@ -211,7 +251,7 @@ export default async function ProjectDetailPage({
                 <div
                   key={item.label}
                   className={`rounded-xl border p-3.5 ${
-                    item.isPlaceholder
+                    item.isPlanned
                       ? "border-dashed border-amber-500/30 bg-amber-500/[0.04]"
                       : "border-slate-800/90 bg-slate-950/65"
                   }`}
@@ -221,7 +261,7 @@ export default async function ProjectDetailPage({
                   </dt>
                   <dd
                     className={`mt-1 text-sm ${
-                      item.isPlaceholder ? "text-amber-200" : "text-slate-100"
+                      item.isPlanned ? "text-amber-200" : "text-slate-100"
                     }`}
                   >
                     {item.value}

@@ -5,15 +5,18 @@ import { motion } from "framer-motion";
 import {
   AlertCircle,
   CheckCircle2,
+  ExternalLink,
   Loader2,
   Mail,
   MapPin,
+  MessageCircle,
   Send,
 } from "lucide-react";
-import { GitHubIcon } from "@/components/GitHubIcon";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CvDownloadButton } from "@/components/CvDownloadButton";
+import { GitHubIcon } from "@/components/GitHubIcon";
+import { LinkedInIcon } from "@/components/LinkedInIcon";
 
 interface FormErrors {
   name?: string;
@@ -34,6 +37,7 @@ export function ContactSection() {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [serverMessage, setServerMessage] = useState("");
+  const [deliveryMissing, setDeliveryMissing] = useState(false);
 
   function validateForm(): FormErrors {
     const nextErrors: FormErrors = {};
@@ -56,7 +60,10 @@ export function ContactSection() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "submitting") return;
+
     setServerMessage("");
+    setDeliveryMissing(false);
 
     const clientErrors = validateForm();
     setErrors(clientErrors);
@@ -84,22 +91,25 @@ export function ContactSection() {
         ok?: boolean;
         message?: string;
         errors?: FormErrors;
+        deliveryConfigured?: boolean;
       };
 
       if (!response.ok || !payload.ok) {
         if (payload.errors) setErrors(payload.errors);
+        if (payload.deliveryConfigured === false) {
+          setDeliveryMissing(true);
+        }
         setStatus("error");
         setServerMessage(
           payload.message ??
-            "Unable to submit your inquiry right now. Please try again."
+            "Unable to deliver your inquiry right now. Please try again or reach out directly."
         );
         return;
       }
 
       setStatus("success");
       setServerMessage(
-        payload.message ??
-          "Your message has been validated and recorded successfully."
+        payload.message ?? "Your message has been delivered successfully."
       );
       setName("");
       setEmail("");
@@ -124,8 +134,8 @@ export function ContactSection() {
         <SectionHeading
           id="contact-heading"
           eyebrow="Contact"
-          title="Start a conversation or collaboration"
-          description="Send a validated project inquiry below or connect through GitHub. Unverified contact fields are clearly marked as placeholders."
+          title="Connect with Ibrahim Jibril"
+          description="Reach out directly by Email, WhatsApp, LinkedIn, or GitHub, or submit an inquiry using the validated contact form."
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
@@ -138,57 +148,126 @@ export function ContactSection() {
           >
             <div className="glass-panel rounded-2xl p-6">
               <h3 className="text-base font-semibold text-white">
-                Verified Channels &amp; Placeholders
+                Direct Contact Channels
               </h3>
-              <p className="mt-2 text-sm text-slate-400">
-                Direct GitHub link is verified. Other channels show placeholders
-                until finalized.
+              <p className="mt-1.5 text-sm text-slate-400">
+                Verified channels for engineering roles, freelance projects, and
+                technical collaborations.
               </p>
 
-              <div className="mt-6 space-y-4">
+              <div className="mt-5 space-y-3">
                 <a
-                  href={DEVELOPER_PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 transition hover:border-violet-500/45 hover:bg-slate-900"
+                  href={DEVELOPER_PROFILE.contact.emailHref}
+                  aria-label="Send email to jibascotech@gmail.com"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 transition hover:border-violet-500/45 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-violet-500/30 bg-violet-500/15 text-violet-300">
-                    <GitHubIcon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      GitHub (Verified)
-                    </p>
-                    <p className="text-sm font-medium text-white">
-                      {DEVELOPER_PROFILE.githubHandle}
-                    </p>
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-violet-500/30 bg-violet-500/15 text-violet-300">
+                      <Mail className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Email
+                      </p>
+                      <p className="truncate text-sm font-medium text-white">
+                        {DEVELOPER_PROFILE.contact.email}
+                      </p>
+                    </div>
                   </div>
+                  <ExternalLink
+                    className="h-4 w-4 shrink-0 text-slate-500"
+                    aria-hidden="true"
+                  />
                 </a>
 
-                <div className="flex items-center gap-3.5 rounded-xl border border-dashed border-amber-500/30 bg-amber-500/[0.03] p-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-300">
-                    <Mail className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Email
-                    </p>
-                    <p className="text-xs text-amber-200">
-                      {DEVELOPER_PROFILE.contact.emailPlaceholder}
-                    </p>
+                <a
+                  href={DEVELOPER_PROFILE.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Start a WhatsApp chat with Ibrahim Jibril at +2349065913043"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 transition hover:border-emerald-500/45 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-300">
+                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        WhatsApp
+                      </p>
+                      <p className="truncate text-sm font-medium text-white">
+                        {DEVELOPER_PROFILE.contact.whatsappDisplay}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                  <ExternalLink
+                    className="h-4 w-4 shrink-0 text-slate-500"
+                    aria-hidden="true"
+                  />
+                </a>
 
-                <div className="flex items-center gap-3.5 rounded-xl border border-dashed border-amber-500/30 bg-amber-500/[0.03] p-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-300">
+                <a
+                  href={DEVELOPER_PROFILE.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Ibrahim Jibril LinkedIn profile in a new tab"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 transition hover:border-sky-500/45 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/15 text-sky-300">
+                      <LinkedInIcon className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        LinkedIn
+                      </p>
+                      <p className="truncate text-sm font-medium text-white">
+                        {DEVELOPER_PROFILE.contact.linkedinHandle}
+                      </p>
+                    </div>
+                  </div>
+                  <ExternalLink
+                    className="h-4 w-4 shrink-0 text-slate-500"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <a
+                  href={DEVELOPER_PROFILE.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Ibrahim Jibril GitHub profile in a new tab"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 transition hover:border-violet-500/45 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/15 text-blue-300">
+                      <GitHubIcon className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        GitHub
+                      </p>
+                      <p className="truncate text-sm font-medium text-white">
+                        {DEVELOPER_PROFILE.contact.githubHandle}
+                      </p>
+                    </div>
+                  </div>
+                  <ExternalLink
+                    className="h-4 w-4 shrink-0 text-slate-500"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <div className="flex items-center gap-3.5 rounded-xl border border-slate-800/90 bg-slate-950/55 p-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-indigo-500/30 bg-indigo-500/15 text-indigo-300">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                       Location
                     </p>
-                    <p className="text-xs text-amber-200">
-                      {DEVELOPER_PROFILE.contact.locationPlaceholder}
+                    <p className="text-sm font-medium text-white">
+                      {DEVELOPER_PROFILE.contact.location}
                     </p>
                   </div>
                 </div>
@@ -249,7 +328,7 @@ export function ContactSection() {
                     aria-describedby={
                       errors.name ? "contact-name-error" : undefined
                     }
-                    placeholder="Your name"
+                    placeholder="Your full name"
                     className="mt-2 w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
                   />
                   {errors.name ? (
@@ -387,13 +466,38 @@ export function ContactSection() {
               {status === "error" && serverMessage ? (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-sm text-rose-200"
+                  className="mt-5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-4 text-sm text-rose-200"
                 >
-                  <AlertCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
-                    aria-hidden="true"
-                  />
-                  <span>{serverMessage}</span>
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+                      aria-hidden="true"
+                    />
+                    <span>{serverMessage}</span>
+                  </div>
+                  {deliveryMissing ? (
+                    <div className="mt-3 flex flex-wrap gap-2 pl-6">
+                      <a
+                        href={`${DEVELOPER_PROFILE.contact.emailHref}?subject=${encodeURIComponent(subject || "Portfolio Inquiry")}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-violet-500/40 bg-violet-500/15 px-3 py-1.5 text-xs font-medium text-violet-100 transition hover:bg-violet-500/25"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Open Email App</span>
+                      </a>
+                      <a
+                        href={DEVELOPER_PROFILE.contact.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-100 transition hover:bg-emerald-500/25"
+                      >
+                        <MessageCircle
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
+                        <span>Message on WhatsApp</span>
+                      </a>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
 

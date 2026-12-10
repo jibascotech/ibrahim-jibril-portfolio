@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Cpu, Globe2 } from "lucide-react";
+import { Code2, Cpu, Database } from "lucide-react";
 import { SKILL_GROUPS } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const GROUP_ICONS = {
-  "ai-ml": Cpu,
-  fullstack: Code2,
-  domains: Globe2,
+  "programming-frameworks": Code2,
+  "databases-cloud": Database,
+  "analytics-support": Cpu,
 } as const;
 
 export function SkillsSection() {
@@ -22,8 +22,8 @@ export function SkillsSection() {
         <SectionHeading
           id="skills-heading"
           eyebrow="Technical Skills"
-          title="Verified engineering capabilities & domain focus"
-          description="Core web stack and AI/ML application areas, keeping unverified tools clearly marked as placeholders."
+          title="Languages, frameworks, databases & engineering tools"
+          description="Verified technologies and hands-on domains across AI/ML microservices, full-stack web engineering, databases, analytics, and IT support."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -57,18 +57,25 @@ export function SkillsSection() {
                     <li
                       key={item.name}
                       className={`rounded-xl border p-3 ${
-                        item.isPlaceholder
+                        item.isPlanned
                           ? "border-dashed border-amber-500/30 bg-amber-500/5"
                           : "border-slate-800/90 bg-slate-950/60"
                       }`}
                     >
-                      <p
-                        className={`text-sm font-medium ${
-                          item.isPlaceholder ? "text-amber-200" : "text-slate-100"
-                        }`}
-                      >
-                        {item.name}
-                      </p>
+                      <div className="flex items-center justify-between gap-2">
+                        <p
+                          className={`text-sm font-medium ${
+                            item.isPlanned ? "text-amber-200" : "text-slate-100"
+                          }`}
+                        >
+                          {item.name}
+                        </p>
+                        {item.isPlanned ? (
+                          <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">
+                            Planned
+                          </span>
+                        ) : null}
+                      </div>
                       {item.note ? (
                         <p className="mt-1 text-xs text-slate-400">
                           {item.note}

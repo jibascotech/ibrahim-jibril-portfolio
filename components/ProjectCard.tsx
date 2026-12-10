@@ -66,8 +66,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 aria-hidden="true"
               />
               <span>
-                External reference project. Ownership and development
-                contributions are not claimed by ibrahim-jibril.
+                External reference project. Not presented as Ibrahim
+                Jibril&apos;s original work.
               </span>
             </div>
           ) : null}
@@ -107,6 +107,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               href={project.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${project.externalUrlLabel ?? "Reference link"} for ${project.title}`}
               className="inline-flex items-center gap-1 rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-200 transition hover:border-blue-400/60 hover:bg-blue-500/20"
             >
               <span>{project.externalUrlLabel ?? "Reference Link"}</span>

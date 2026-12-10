@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Terminal, X } from "lucide-react";
-import { GitHubIcon } from "@/components/GitHubIcon";
 import { DEVELOPER_PROFILE } from "@/data/portfolio";
 import { CvDownloadButton } from "@/components/CvDownloadButton";
+import { GitHubIcon } from "@/components/GitHubIcon";
 
 const NAV_ITEMS = [
   { label: "About", href: "/#about" },
@@ -52,7 +52,7 @@ export function Navbar() {
           href="/"
           onClick={() => setMobileOpen(false)}
           className="group inline-flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-          aria-label={`${DEVELOPER_PROFILE.displayName} home`}
+          aria-label={`${DEVELOPER_PROFILE.fullName} (${DEVELOPER_PROFILE.displayName}) home`}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-500/30 bg-gradient-to-br from-violet-600/25 to-blue-600/25 text-violet-300 transition group-hover:border-violet-400/60 group-hover:text-white">
             <Terminal className="h-4 w-4" aria-hidden="true" />
@@ -93,11 +93,11 @@ export function Navbar() {
         <div className="hidden items-center gap-2.5 md:flex">
           <CvDownloadButton variant="compact" />
           <a
-            href={DEVELOPER_PROFILE.githubUrl}
+            href={DEVELOPER_PROFILE.contact.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-blue-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-            aria-label="Visit ibrahim-jibril GitHub profile"
+            aria-label="Visit Ibrahim Jibril GitHub profile"
           >
             <GitHubIcon className="h-3.5 w-3.5 text-blue-300" />
             <span>GitHub</span>
@@ -145,11 +145,15 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-slate-800/80 pt-3">
-                <CvDownloadButton variant="compact" className="flex-1 justify-center py-2.5" />
+                <CvDownloadButton
+                  variant="compact"
+                  className="flex-1 justify-center py-2.5"
+                />
                 <a
-                  href={DEVELOPER_PROFILE.githubUrl}
+                  href={DEVELOPER_PROFILE.contact.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Visit Ibrahim Jibril GitHub profile"
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-2.5 text-xs font-medium text-slate-200 transition hover:border-blue-500/50 hover:text-white"
                 >
                   <GitHubIcon className="h-4 w-4 text-blue-300" />
